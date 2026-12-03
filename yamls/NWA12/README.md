@@ -42,17 +42,17 @@ fre make compile-script -y CEFI_NWA12_cobalt.yaml -p ncrc5.intel23 -t prod --exe
 
 ### Containerized Compilation
 
-Compiling the experiment into a container is a similar process. The only changes are 1.) passing in the -npc flag during the checkout step to prevent parallel checkouts, 2.) changing you platform to `hpcme.2023` and 3.) creating a Dockerfile and container creation script instead of a compilation script. Note that the Dockerfile will compile the model within the container as part of the build process.
+Compiling the experiment into a container is a similar process. The only changes are 1.) changing your platform to `hpcme.intel25` and 2.) creating a Dockerfile and container creation script instead of a compilation script. Parallel checkouts are disabled by default for container platforms. Note that the Dockerfile will compile the model within the container as part of the build process.
 
 ```
-fre make checkout-script -y CEFI_NWA12_cobalt.yaml -p hpcme.2023 -t prod -npc
-fre make makefile -y CEFI_NWA12_cobalt.yaml -p hpcme.2023 -t prod
-fre make dockerfile -y CEFI_NWA12_cobalt.yaml -p hpcme.2023 -t prod --execute
+fre make checkout-script -y CEFI_NWA12_cobalt.yaml -p hpcme.intel25 -t prod
+fre make makefile -y CEFI_NWA12_cobalt.yaml -p hpcme.intel25 -t prod
+fre make dockerfile -y CEFI_NWA12_cobalt.yaml -p hpcme.intel25 -t prod --execute
 ```
 
 ## Running the Experiment
 
-`fre/2026.02` does not currently support running experiments with yamls (`fre run` is not yet implemented), so in order to run the compiled experiment in fre, you will have to use the existing xmls along with `fre/bronx`. Make sure the `FRE_STEM` set in the xml matches the `FRE_STEM` set in the experiment yaml (`fre_properties.FRE_STEM` in `CEFI_NWA12_cobalt.yaml`, currently `fre/cefi/NWA/2025_10`).
+`fre/2026.02` is a transitional module: it provides `fre make` and `fre pp` for yamls, and on C5/C6 it also loads `fre/bronx-23` so `frerun` can run the compiled experiment with the existing xmls (on C7 it loads `fre/bronx-24`). Running experiments directly from yamls (`fre run`) is not yet implemented, so in order to run the compiled experiment, you will have to use the existing xmls along with `fre/bronx`. Make sure the `FRE_STEM` set in the xml matches the `FRE_STEM` set in the experiment yaml (`fre_properties.FRE_STEM` in `CEFI_NWA12_cobalt.yaml`, currently `fre/cefi/NWA/2025_10`).
 
 **NOTE**: Since capitilized names are not allowed in Dockerfiles, the current compile yaml names the compilation experiment `mom6_sis2_generic_4p_compile_symm_yaml` instead of `MOM6_SIS2_GENERIC_4P_compile_symm_yaml` like the xml. As a result, `fre` will print a warning that it cannot find your executable when you run `frerun`, and will eventually fail if you submit the job.
 
@@ -93,12 +93,12 @@ Optionally, combine your main yaml and experiment yamls into a single resolved y
 fre yamltools combine -y CEFI_NWA12_cobalt.yaml,yaml_include/settings.yaml,yaml_include/MOM6_postprocess.yaml,yaml_include/Cobalt_postprocess.yaml -e CEFI_NWA12_COBALT_V1 -p gfdl.ncrc5-intel23 -t prod
 ```
 
-Set up the cylc-src dir with the configure-yaml command:
+Resolve the yamls into the cylc-src workflow with the configure-yaml command:
 ```
 fre pp configure-yaml -y CEFI_NWA12_cobalt.yaml -e CEFI_NWA12_COBALT_V1 -p gfdl.ncrc5-intel23 -t prod
 ```
 
-`fre/2026.02` does not automatically create the pp dir for you, so you will have to mkdir this first to pass the validator:
+`fre/2026.02` does not automatically create the pp dir for you, so create it first:
 ```
 mkdir -p /archive/$USER/fre/cefi/NWA/2025_10/CEFI_NWA12_COBALT_V1/gfdl.ncrc5-intel23-prod/pp
 ```
@@ -108,11 +108,6 @@ mkdir -p /archive/$USER/fre/cefi/NWA/2025_10/CEFI_NWA12_COBALT_V1/gfdl.ncrc5-int
 tar -tf /archive/$USER/fre/cefi/NWA/2025_10/CEFI_NWA12_COBALT_V1/gfdl.ncrc5-intel23-prod/history/19930101.nc.tar | grep -v tile[2-6] | sort > /home/$USER/cylc-src/CEFI_NWA12_COBALT_V1__gfdl.ncrc5-intel23__prod/history-manifest
 ```
   
-Validate that all configuration files are correct
-```
-fre pp validate -e CEFI_NWA12_COBALT_V1 -p gfdl.ncrc5-intel23 -t prod
-```
-
 Create the cylc-run directory containing the final version of configuration files, scripts, and output directories
 ```
 fre pp install -e CEFI_NWA12_COBALT_V1 -p gfdl.ncrc5-intel23 -t prod

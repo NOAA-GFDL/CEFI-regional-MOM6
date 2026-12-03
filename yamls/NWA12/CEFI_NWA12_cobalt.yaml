@@ -20,13 +20,13 @@
 #
 # COMPILE GUIDE - CONTAINERS
 #
-# 1.) Create checkout script with the "no parallel checkouts option" - this is required for container builds
-# fre make checkout-script -y CEFI_NWA12_cobalt.yaml -p hpcme.2023 -t prod -npc
+# 1.) Create checkout script. Parallel checkouts are disabled by default for container platforms
+# fre make checkout-script -y CEFI_NWA12_cobalt.yaml -p hpcme.intel25 -t prod
 #
 # 2.) Create Makefile AND a Docker file. You can then build the container by manually running the createContainer.sh
 # script, or by OPTIONALLY including the --execute file when creating the container
-# fre make makefile -y CEFI_NWA12_cobalt.yaml -p hpcme.2023 -t prod
-# fre make dockerfile -y CEFI_NWA12_cobalt.yaml -p hpcme.2023 -t prod --execute
+# fre make makefile -y CEFI_NWA12_cobalt.yaml -p hpcme.intel25 -t prod
+# fre make dockerfile -y CEFI_NWA12_cobalt.yaml -p hpcme.intel25 -t prod --execute
 #
 # POSTPROCESSING GUIDE
 #
@@ -35,31 +35,29 @@
 # 1.) Checkout the git repo containing postprocessing scripts and related files with the folowing command:
 # fre pp checkout -e CEFI_NWA12_COBALT_V1 -p gfdl.ncrc5-intel23 -t prod
 #
-# 2.) (OPTIONAL) Combine your model yaml and experiment yamls into a single resolved yaml:
+# 2.) (OPTIONAL) Combine your model yaml and experiment yamls into a single resolved yaml to inspect the result.
+# configure-yaml performs the same combination itself:
 # fre yamltools combine -y CEFI_NWA12_cobalt.yaml,yaml_include/settings.yaml,yaml_include/MOM6_postprocess.yaml,yaml_include/Cobalt_postprocess.yaml -e CEFI_NWA12_COBALT_V1 -p gfdl.ncrc5-intel23 -t prod
 #
-# 3.) Set up the cylc-src dir with the configure-yaml command:
+# 3.) Resolve the yamls into the cylc-src workflow with the configure-yaml command:
 # fre pp configure-yaml -y CEFI_NWA12_cobalt.yaml -e CEFI_NWA12_COBALT_V1 -p gfdl.ncrc5-intel23 -t prod
 #
-#     3a.) fre/2026.02 does not automatically create the pp dir for you, so you will have to mkdir this first to pass the validator:
+#     3a.) fre/2026.02 does not automatically create the pp dir for you, so create it first:
 #     mkdir -p /archive/$USER/fre/cefi/NWA/2025_10/CEFI_NWA12_COBALT_V1/gfdl.ncrc5-intel23-prod/pp
 #
 #     3b.) (OPTIONAL, BUT RECOMMENDED): Create a list of available tar files within your history tar archives to allow fre to catch a wider variety of errors
 #     tar -tf /archive/$USER/fre/cefi/NWA/2025_10/CEFI_NWA12_COBALT_V1/gfdl.ncrc5-intel23-prod/history/19930101.nc.tar | grep -v tile[2-6] | sort > /home/$USER/cylc-src/CEFI_NWA12_COBALT_V1__gfdl.ncrc5-intel23__prod/history-manifest
 #
-# 4.) Validate that all configuration files are correct
-# fre pp validate -e CEFI_NWA12_COBALT_V1 -p gfdl.ncrc5-intel23 -t prod
-#
-# 5.) Create the cylc-run directory containing the final version of configuration files, scripts, and output directories
+# 4.) Create the cylc-run directory containing the final version of configuration files, scripts, and output directories
 # fre pp install -e CEFI_NWA12_COBALT_V1 -p gfdl.ncrc5-intel23 -t prod
 #
-# 6.) Run post processing
+# 5.) Run post processing
 # fre pp run -e CEFI_NWA12_COBALT_V1 -p gfdl.ncrc5-intel23 -t prod
 #
-# 7.) To monitor the status of each post processing step, run the following command:
+# 6.) To monitor the status of each post processing step, run the following command:
 # fre pp status -e CEFI_NWA12_COBALT_V1 -p gfdl.ncrc5-intel23 -t prod
 
-fre_cli_version: "2026.02.alpha1"
+fre_cli_version: "2026.02"
 
 # reusable variables (referenced from other yamls with Jinja2 syntax, e.g. "{{ fre_properties.FRE_STEM }}")
 fre_properties:
@@ -83,6 +81,7 @@ fre_properties:
     CPL_GIT_TAG:        "2025.03"
     ICEPARAM_GIT_TAG:   "2024.02"
     INTEL:              "intel-classic"
+    VOLUME:             "/gpfs/f5"
 
 #################################################################################################
 # COMPILE                                                                                       #
