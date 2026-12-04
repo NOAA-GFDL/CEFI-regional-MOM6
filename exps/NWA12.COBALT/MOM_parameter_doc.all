@@ -1740,10 +1740,12 @@ MIXEDLAYER_RESTRAT = True       !   [Boolean] default = False
                                 ! only be used if BULKMIXEDLAYER is true.
 USE_STANLEY_ML = False          !   [Boolean] default = False
                                 ! If true, turn on Stanley SGS T variance parameterization in ML restrat code.
+RESTRAT_SCHEME = "FOX-KEMPER"   ! default = "FOX-KEMPER"
+                                ! Mixed-layer restratification scheme:
+                                !    FOX-KEMPER - Fox-Kemper et al. (2008, 2011)
+                                !    BODNER23   - Bodner et al. (2023), ALE mode only
+                                !    ZHANG23    - Zhang et al. (2023), ALE mode only
 MLE%
-USE_BODNER23 = False            !   [Boolean] default = False
-                                ! If true, use the Bodner et al., 2023, formulation of the re-stratifying
-                                ! mixed-layer restratification parameterization. This only works in ALE mode.
 %MLE
 FOX_KEMPER_ML_RESTRAT_COEF = 1.0 !   [nondim] default = 0.0
                                 ! A nondimensional coefficient that is proportional to the ratio of the
@@ -2344,6 +2346,11 @@ TRACER_ADVECTION_SCHEME = "PPM:H3" ! default = "PLM"
                                 !   PLM    - Piecewise Linear Method
                                 !   PPM:H3 - Piecewise Parabolic Method (Huyhn 3rd order)
                                 !   PPM    - Piecewise Parabolic Method (Colella-Woodward)
+TRACER_ADVECT_ANSWER_DATE = 20261231 ! default = 20261231
+                                ! The vintage of the expressions to use for tracer advection.  Values of
+                                ! 20261231 or below recover the original answers for PPM tracer advection
+                                ! schemes, while higher values use more efficient forms of the same expressions
+                                ! that replace divisions by constants with multiplication by their reciprocals.
 USE_HUYNH_STENCIL_BUG = False   !   [Boolean] default = False
                                 ! If true, use a stencil width of 2 in PPM:H3 tracer advection. This is
                                 ! incorrect and will produce regressions in certain configurations, but may be
