@@ -25,6 +25,19 @@
               ln -s $subpath .
           endif
           end
+          # copy refineDiag scripts to GFDL
+          set platform_domain = `perl -T -e "use Net::Domain(hostdomain) ; print hostdomain"`
+          if ("${platform_domain}" =~ *ncrc.gov) then
+              pushd .CEFI-regional-MOM6
+              echo "Copying refineDiag scripts to gfdl:$(NB_ROOT)/refineDiag"
+              gcp --batch -cd -r pyproject.toml uv.lock refineDiag/* gfdl:$(NB_ROOT)/refineDiag/
+              popd
+          else if ("${platform_domain}" =~ *"fairmont.rdhpcs.noaa.gov"* ) then
+              pushd .CEFI-regional-MOM6
+              echo "Copying refineDiag scripts to gfdl:$(NB_ROOT)/refineDiag"
+              gcp -cd -r pyproject.toml uv.lock refineDiag/* gfdl:$(NB_ROOT)/refineDiag/
+              popd
+          endif
       ]]></csh>
     </source>
     <compile>

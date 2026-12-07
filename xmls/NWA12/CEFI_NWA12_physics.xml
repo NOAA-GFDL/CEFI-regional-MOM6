@@ -599,6 +599,10 @@ endif
 
   <freInclude name="MOM6_postprocess">
     <postProcess>
+      <refineDiag script="$(NB_ROOT_STEM)/$(COMPILE_EXP)/refineDiag/refine_ocean.csh"/>
+      <component type="ocean_month_refined" start="$(PP_START_YEAR)" source="ocean_month_refined">
+        <timeSeries freq="monthly" chunkLength="1yr" source="ocean_month_refined"/>
+      </component>
       <!--PostProcessing component models-->
       <component type="ocean_daily"   start="$(PP_START_YEAR)" source="ocean_daily">
         <timeSeries freq="daily" chunkLength="$(CHUNK_LENGTH_A)" source="ocean_daily"/>

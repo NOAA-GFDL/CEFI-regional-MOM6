@@ -92,12 +92,13 @@
     <compiler type="intel-oneapi" version="2025.2"/>
     <xi:include xpointer="xpointer(//freInclude/platform[@name='c6-common']/node())" />
   </platform>
- 
+
   <!-- GFDL platforms -->
   <platform name="gfdl.default">
     <freVersion>$(FRE_VERSION)</freVersion>
     <project>$(GFDL_GROUP)</project>
-    <property name="NB_ROOT"  value="/nbhome/$USER/$(FRE_STEM)$(PLATINFO)/$(name)"/><!--Do not change this! Other platforms use  the same value. -->
+    <property name="NB_ROOT_STEM"  value="/nbhome/$USER/$(FRE_STEM)$(PLATINFO)"/>
+    <property name="NB_ROOT"  value="$(NB_ROOT_STEM)/$(name)"/><!--Do not change this! Other platforms use  the same value. -->
     <directory stem="$(FRE_STEM)">
       <archive>$ARCHIVE/$(stem)/$(name)/$(platform)-$(target)</archive>
       <postProcess>$(archiveDir)/pp</postProcess>
@@ -118,8 +119,10 @@
       module purge
       module load fre/$(FRE_VERSION)
       module load git
-      setenv FREVERSION fre/$(FRE_VERSION)         
+      setenv FREVERSION fre/$(FRE_VERSION)
+      setenv NBROOTSTEM $(NB_ROOT_STEM)
       setenv NBROOT $(NB_ROOT)
+      setenv COMPILEEXP $(COMPILE_EXP)
     ]]>
     </csh>
   </platform>
