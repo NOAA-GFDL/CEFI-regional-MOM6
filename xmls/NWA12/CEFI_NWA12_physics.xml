@@ -48,10 +48,10 @@ frecheck -r layout -p ncrc6.intel23 -x CEFI_NWA12_physics.xml CEFI_NWA12_physics
   <property name="GFDL_GROUP" value="cefi"/>
 
   <!--Production run properties. Users can modify these according to their need and/or performance analysis-->
-  <property name="PROD_SIMTIME" value="1"/>
+  <property name="PROD_SIMTIME" value="31"/>
 
   <!--Post-processing  chunk lengths -->
-  <property name="CHUNK_LENGTH_A" value="1yr"/>
+  <property name="CHUNK_LENGTH_A" value="5yr"/>
   <property name="CHUNK_LENGTH_B" value="31yr"/>
 
   <!--Start year of PP -->
@@ -88,7 +88,7 @@ frecheck -r layout -p ncrc6.intel23 -x CEFI_NWA12_physics.xml CEFI_NWA12_physics
 
   <!-- This automatically determines the start year of the model run, used to include the first forcing files. Do not change. -->
   <property name="append_to_setup_csh" value="set fyear=`echo $baseDate | cut -c1-4`"/>
-  
+
   <!-- Name of the compile experiment: -->
   <property name="COMPILE_EXP" value="FMS2_MOM6_SIS2_compile_symm"/>
 
