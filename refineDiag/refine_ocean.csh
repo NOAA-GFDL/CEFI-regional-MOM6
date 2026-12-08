@@ -13,14 +13,19 @@ set dateymd=${hsmdate:r}
 # git clone --depth 1 --single-branch --branch main git@github.com:NOAA-GFDL/CEFI-regional-MOM6.git
 # cd CEFI-regional-MOM6/refineDiag
 
+setenv UV_CACHE_DIR "$TMPDIR/uv_cache"
+setenv UV_PROJECT_ENVIRONMENT `mktemp -d "$TMPDIR/uv_venv.XXXXXX"`
+
 set rd_dir=$NBROOTSTEM/$COMPILEEXP/refineDiag
 
-/nbhome/acr/local/bin/uv \
-    --cache-dir $TMPDIR/uv_cache \
-    run \
-    --project $rd_dir \
+/nbhome/acr/local/bin/uv sync \
+    --project "$rd_dir" \
     --no-install-project \
     --extra refinement \
-    --frozen \
-    $rd_dir/refine_ocean_month.py $work/$hsmdate $dateymd $refineDiagDir
+    --frozen
+
+/nbhome/acr/local/bin/uv run \
+    --project "$rd_dir" \
+    --no-sync \
+    "$rd_dir/refine_ocean_month.py" "$work/$hsmdate" "$dateymd" "$refineDiagDir"
 
