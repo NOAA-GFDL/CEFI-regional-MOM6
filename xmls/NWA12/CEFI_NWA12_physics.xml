@@ -40,7 +40,7 @@ frecheck -r layout -p ncrc6.intel23 -x CEFI_NWA12_physics.xml CEFI_NWA12_physics
 
 <experimentSuite rtsVersion="4" xmlns:xi="http://www.w3.org/2003/XInclude">
   <!-- This will be included in the paths to the compiled model binary and /archive. Customize as desired.-->
-  <property name="FRE_STEM" value="fre/cefi/NWA/2026_07"/>
+  <property name="FRE_STEM" value="fre/cefi/NWA/2026_12"/>
 
   <!-- Please make sure to change your group, such as b, f, g, m, o... -->
   <property name="NCRC_GROUP" value="ira-cefi"/>
@@ -48,10 +48,10 @@ frecheck -r layout -p ncrc6.intel23 -x CEFI_NWA12_physics.xml CEFI_NWA12_physics
   <property name="GFDL_GROUP" value="cefi"/>
 
   <!--Production run properties. Users can modify these according to their need and/or performance analysis-->
-  <property name="PROD_SIMTIME" value="31"/>
+  <property name="PROD_SIMTIME" value="1"/>
 
   <!--Post-processing  chunk lengths -->
-  <property name="CHUNK_LENGTH_A" value="5yr"/>
+  <property name="CHUNK_LENGTH_A" value="1yr"/>
   <property name="CHUNK_LENGTH_B" value="31yr"/>
 
   <!--Start year of PP -->
@@ -88,8 +88,11 @@ frecheck -r layout -p ncrc6.intel23 -x CEFI_NWA12_physics.xml CEFI_NWA12_physics
 
   <!-- This automatically determines the start year of the model run, used to include the first forcing files. Do not change. -->
   <property name="append_to_setup_csh" value="set fyear=`echo $baseDate | cut -c1-4`"/>
+  
+  <!-- Name of the compile experiment: -->
+  <property name="COMPILE_EXP" value="FMS2_MOM6_SIS2_compile_symm"/>
 
-   <setup>
+  <setup>
     <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='ncrc5.intel23'])"/>
     <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='ncrc5.intel25'])"/>
     <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='gfdl.ncrc5-intel23'])"/>
@@ -104,8 +107,6 @@ frecheck -r layout -p ncrc6.intel23 -x CEFI_NWA12_physics.xml CEFI_NWA12_physics
 
   <!-- git tag for CEFI-regional-MOM6 source code -->
   <property name="CEFI_GIT_TAG" value="main"/>
-  <!-- Name of the compile experiment: -->
-  <property name="COMPILE_EXP" value="FMS2_MOM6_SIS2_compile_symm"/>
   <!-- Insert the freInclude for each component from ../components.xml, as defined by the entity at the top -->
   &include_components;
 
