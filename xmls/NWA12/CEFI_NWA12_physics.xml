@@ -118,6 +118,7 @@ frecheck -r layout -p ncrc6.intel23 -x CEFI_NWA12_physics.xml CEFI_NWA12_physics
       copy the FMS comopnent from ../components.xml,
       and customize the component root or csh.
     </description>
+    <xi:include href="../components.xml" xpointer="xpointer(/freInclude/description)"/>
     <xi:include xpointer="xpointer(//freInclude[@name='FMS']/component)"/>
     <xi:include xpointer="xpointer(//freInclude[@name='MOM6_ONLY']/component)"/>
     <xi:include xpointer="xpointer(//freInclude[@name='SIS2']/component)"/>
