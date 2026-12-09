@@ -24,7 +24,7 @@ def main(
     for v in ['average_T1', 'average_T2', 'average_DT', 'time_bnds']:
         if v in ds_tos:
             ds_ild[v] = ds_tos[v]
-    ds_ild.to_netcdf(f_out)
+    ds_ild.to_netcdf(f_out, unlimited_dims='time')
 
 
 if __name__ == '__main__':
