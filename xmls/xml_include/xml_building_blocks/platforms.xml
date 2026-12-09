@@ -15,6 +15,7 @@
     <property name="EXEC_ROOT"         value="/gpfs/f5/$(project)/scratch/$USER/$(stem)/$(BUILD_DATE)"/>
     <property name="F2003_FLAGS"       value=" -DINTERNAL_FILE_NML -g "/>
     <property name="AWG_INPUT_HOME"    value="$(AWG_INPUT_HOME_GAEA)"/>
+    <property name="NB_ROOT_STEM"      value="/nbhome/$USER/$(FRE_STEM)$(PLATINFO)"/>
     <property name="NB_ROOT"           value="/nbhome/$USER/$(FRE_STEM)$(PLATINFO)/$(name)"/>
     <property name="NWA12_WORLD"       value="/gpfs/f5/gfdl_med/world-shared/northwest_atlantic/nwa12_input"/>
     <property name="NWA_ERA5"          value="/gpfs/f5/gfdl_med/world-shared/northwest_atlantic/era5"/>
@@ -62,6 +63,7 @@
     <property name="EXEC_ROOT"         value="/gpfs/f6/$(project)/scratch/$USER/$(stem)/$(BUILD_DATE)"/>
     <property name="F2003_FLAGS"       value=" -DINTERNAL_FILE_NML -g "/>
     <property name="AWG_INPUT_HOME"    value="$(AWG_INPUT_HOME_GAEA)"/>
+    <property name="NB_ROOT_STEM"      value="/nbhome/$USER/$(FRE_STEM)$(PLATINFO)"/>
     <property name="NB_ROOT"           value="/nbhome/$USER/$(FRE_STEM)$(PLATINFO)/$(name)"/>
     <property name="NWA12_WORLD"       value="/gpfs/f6/ira-cefi/world-shared/northwest_atlantic/nwa12_input"/>
     <property name="NWA_ERA5"          value="/gpfs/f6/ira-cefi/world-shared/northwest_atlantic/era5"/>
@@ -92,12 +94,13 @@
     <compiler type="intel-oneapi" version="2025.2"/>
     <xi:include xpointer="xpointer(//freInclude/platform[@name='c6-common']/node())" />
   </platform>
- 
+
   <!-- GFDL platforms -->
   <platform name="gfdl.default">
     <freVersion>$(FRE_VERSION)</freVersion>
     <project>$(GFDL_GROUP)</project>
-    <property name="NB_ROOT"  value="/nbhome/$USER/$(FRE_STEM)$(PLATINFO)/$(name)"/><!--Do not change this! Other platforms use  the same value. -->
+    <property name="NB_ROOT_STEM"  value="/nbhome/$USER/$(FRE_STEM)$(PLATINFO)"/>
+    <property name="NB_ROOT"  value="$(NB_ROOT_STEM)/$(name)"/><!--Do not change this! Other platforms use  the same value. -->
     <directory stem="$(FRE_STEM)">
       <archive>$ARCHIVE/$(stem)/$(name)/$(platform)-$(target)</archive>
       <postProcess>$(archiveDir)/pp</postProcess>
@@ -118,8 +121,10 @@
       module purge
       module load fre/$(FRE_VERSION)
       module load git
-      setenv FREVERSION fre/$(FRE_VERSION)         
+      setenv FREVERSION fre/$(FRE_VERSION)
+      setenv NBROOTSTEM $(NB_ROOT_STEM)
       setenv NBROOT $(NB_ROOT)
+      setenv COMPILEEXP $(COMPILE_EXP)
     ]]>
     </csh>
   </platform>
