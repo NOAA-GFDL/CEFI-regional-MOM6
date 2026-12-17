@@ -14,24 +14,24 @@ module use /ncrc/home2/fms/local/modulefiles
 module load fre/bronx-23
 
 C5:
-fremake -x CEFI_NEP_cobalt.xml -p ncrc5.intel23 -t repro FMS2_MOM6_SIS2_COBALT_compile_symm
-frerun  -x CEFI_NEP_cobalt.xml -p ncrc5.intel23 -t repro CEFI_NEP_COBALT_V1
+fremake -x CEFI_NEP_cobalt.xml -p ncrc5.intel25 -t repro FMS2_MOM6_SIS2_COBALT_compile_symm
+frerun  -x CEFI_NEP_cobalt.xml -p ncrc5.intel25 -t repro CEFI_NEP_COBALT_V1
 
 Regression test
-frerun -x CEFI_NEP_cobalt.xml -p ncrc5.intel23 -q debug -r test -t repro CEFI_NEP_COBALT_V1
+frerun -x CEFI_NEP_cobalt.xml -p ncrc5.intel25 -q debug -r test -t repro CEFI_NEP_COBALT_V1
 
 C6:
-fremake -x CEFI_NEP_cobalt.xml -p ncrc6.intel23 -t repro FMS2_MOM6_SIS2_COBALT_compile_symm
-frerun  -x CEFI_NEP_cobalt.xml -p ncrc6.intel23 -t repro CEFI_NEP_COBALT_V1
+fremake -x CEFI_NEP_cobalt.xml -p ncrc6.intel25 -t repro FMS2_MOM6_SIS2_COBALT_compile_symm
+frerun  -x CEFI_NEP_cobalt.xml -p ncrc6.intel25 -t repro CEFI_NEP_COBALT_V1
 
 pp (on PPAN):
-frepp -t 2019 -c ocean_cobalt_tracers_month_z -d /archive/e1n/fre/cefi/NEP/2024_08/NEP10k_082024_clean_spinup/gfdl.ncrc5-intel22-repro/history/ -x CEFI_NEP_cobalt.xml -p gfdl.ncrc6-intel23 -T repro CEFI_NEP_COBALT_V1
+frepp -t 2019 -c ocean_cobalt_tracers_month_z -d /archive/e1n/fre/cefi/NEP/2024_08/NEP10k_082024_clean_spinup/gfdl.ncrc5-intel22-repro/history/ -x CEFI_NEP_cobalt.xml -p gfdl.ncrc6-intel25 -T repro CEFI_NEP_COBALT_V1
 
 Regression test
-frerun -x CEFI_NEP_cobalt.xml -p ncrc6.intel23 -q debug -r test -t repro CEFI_NEP_COBALT_V1
+frerun -x CEFI_NEP_cobalt.xml -p ncrc6.intel25 -q debug -r test -t repro CEFI_NEP_COBALT_V1
 
 To check if the restart files are identical from regression test:
-frecheck -v -r restart -p ncrc6.intel23 -t repro  -x CEFI_NEP_cobalt.xml CEFI_NEP_COBALT_V1
+frecheck -v -r restart -p ncrc6.intel25 -t repro  -x CEFI_NEP_cobalt.xml CEFI_NEP_COBALT_V1
 
 -->
 
@@ -87,14 +87,14 @@ frecheck -v -r restart -p ncrc6.intel23 -t repro  -x CEFI_NEP_cobalt.xml CEFI_NE
 
   <!-- Using a custom version of platforms: https://gitlab.gfdl.noaa.gov/andrew.c.ross/xml_include -->
   <setup>
-    <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='ncrc5.intel23'])"/>
     <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='ncrc5.intel25'])"/>
-    <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='gfdl.ncrc5-intel23'])"/>
     <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='gfdl.ncrc5-intel25'])"/>
-    <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='ncrc6.intel23'])"/>
     <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='ncrc6.intel25'])"/>
-    <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='gfdl.ncrc6-intel23'])"/>
-    <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='gfdl.ncrc6-intel25'])"/>
+    <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='gfdl.ncrc6-intel25'])"/> 
+    <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='ncrc7.intel25'])"/>
+    <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='gfdl.ncrc7-intel25'])"/>
+    <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='ncrc7.intel26'])"/>
+    <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='gfdl.ncrc7-intel26'])"/>
   </setup>
   <!-- COMPILE -->
 
