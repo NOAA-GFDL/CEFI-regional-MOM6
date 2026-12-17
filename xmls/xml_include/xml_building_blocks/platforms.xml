@@ -93,6 +93,52 @@
     <xi:include xpointer="xpointer(//freInclude/platform[@name='c6-common']/node())" />
   </platform>
  
+  <!-- C7 platforms -->
+  <platform name="c7-common">
+    <project>$(NCRC_GROUP)</project>
+    <directory stem="$(FRE_STEM)">
+      <root>/gpfs/f7/$(project)/scratch/$USER/$(stem)</root>
+      <scripts>$(rootDir)/$(name)/$(platform)-$(target)/scripts</scripts>
+      <state>$(rootDir)/$(name)/$(platform)-$(target)/state</state>
+      <src>$(rootDir)/$(name)/src</src>
+      <exec>$(rootDir)/$(name)/$(platform)-$(target)/exec</exec>
+      <archive>$(rootDir)/$(name)/$(platform)-$(target)/archive</archive>
+      <stdout>$(rootDir)/$(name)/$(platform)-$(target)/stdout</stdout>
+      <work>/gpfs/f7/$(project)/scratch/$USER/work/$FRE_JOBID</work>
+    </directory>
+    <property name="EXEC_ROOT"         value="/gpfs/f7/$(project)/scratch/$USER/$(stem)/$(BUILD_DATE)"/>
+    <property name="F2003_FLAGS"       value=" -DINTERNAL_FILE_NML -g "/>
+    <property name="AWG_INPUT_HOME"    value="$(AWG_INPUT_HOME_GAEA)"/>
+    <property name="NB_ROOT"           value="/nbhome/$USER/$(FRE_STEM)$(PLATINFO)/$(name)"/>
+    <property name="NWA12_WORLD"       value="/gpfs/f7/ira-cefi/world-shared/northwest_atlantic/nwa12_input"/>
+    <property name="NWA_ERA5"          value="/gpfs/f7/ira-cefi/world-shared/northwest_atlantic/era5"/>
+    <property name="NEP_WORLD"         value="/gpfs/f7/ira-cefi/world-shared/NEP_input"/>
+    <property name="GLOBAL_WORLD"      value="/gpfs/f7/ira-cefi/world-shared/global"/>
+    <property name="ARCHIVE_NNZ"       value=""/>
+    <property name="REFERENCE"         value=""/>
+    <property name="FMS_ARCHIVE_ROOT"  value=""/>
+    <property name="CMIP6_ARCHIVE_ROOT"  value=""/>
+    <property name="NCORE_PER_NODE"    value="384"/>
+    <property name="NPES_IO_LAND"      value="18"/>
+    <csh><![CDATA[
+      module unload darshan-util
+      module load git
+      $(append_to_setup_csh)
+    ]]></csh>
+  </platform>
+
+  <platform name="ncrc7.intel25">
+    <freVersion>$(FRE_VERSION)</freVersion>
+    <compiler type="intel-oneapi" version="2025.3"/>
+    <xi:include xpointer="xpointer(//freInclude/platform[@name='c7-common']/node())" />
+  </platform>
+
+  <platform name="ncrc7.intel26">
+    <freVersion>$(FRE_VERSION)</freVersion>
+    <compiler type="intel-oneapi" version="2026.0"/>
+    <xi:include xpointer="xpointer(//freInclude/platform[@name='c7-common']/node())" />
+  </platform>
+
   <!-- GFDL platforms -->
   <platform name="gfdl.default">
     <freVersion>$(FRE_VERSION)</freVersion>
@@ -137,6 +183,14 @@
   </platform>
 
   <platform name="gfdl.ncrc6-intel25">
+    <xi:include xpointer="xpointer(//freInclude/platform[@name='gfdl.default']/node())" />
+  </platform>
+
+  <platform name="gfdl.ncrc7-intel25">
+    <xi:include xpointer="xpointer(//freInclude/platform[@name='gfdl.default']/node())" />
+  </platform>
+
+  <platform name="gfdl.ncrc7-intel26">
     <xi:include xpointer="xpointer(//freInclude/platform[@name='gfdl.default']/node())" />
   </platform>
 
