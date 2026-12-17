@@ -34,12 +34,6 @@
     ]]></csh>
   </platform>
 
-  <platform name="ncrc5.intel23">
-    <freVersion>$(FRE_VERSION)</freVersion>
-    <compiler type="intel-classic" version="2023.2.0"/>
-    <xi:include xpointer="xpointer(//freInclude/platform[@name='c5-common']/node())" />
-  </platform>
-
   <platform name="ncrc5.intel25">
     <freVersion>$(FRE_VERSION)</freVersion>
     <compiler type="intel-oneapi" version="2025.2"/>
@@ -79,12 +73,6 @@
       module load git
       $(append_to_setup_csh)
     ]]></csh>
-  </platform>
-
-  <platform name="ncrc6.intel23">
-    <freVersion>$(FRE_VERSION)</freVersion>
-    <compiler type="intel-classic" version="2023.2.0"/>
-    <xi:include xpointer="xpointer(//freInclude/platform[@name='c6-common']/node())" />
   </platform>
 
   <platform name="ncrc6.intel25">
@@ -170,15 +158,7 @@
     </csh>
   </platform>
 
-  <platform name="gfdl.ncrc5-intel23">
-    <xi:include xpointer="xpointer(//freInclude/platform[@name='gfdl.default']/node())" />
-  </platform>
-
   <platform name="gfdl.ncrc5-intel25">
-    <xi:include xpointer="xpointer(//freInclude/platform[@name='gfdl.default']/node())" />
-  </platform>
-
-  <platform name="gfdl.ncrc6-intel23">
     <xi:include xpointer="xpointer(//freInclude/platform[@name='gfdl.default']/node())" />
   </platform>
 
