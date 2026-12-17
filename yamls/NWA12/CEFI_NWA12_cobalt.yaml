@@ -2,54 +2,51 @@
 #
 # The following yaml is designed to compile and postprocess the ocean_monthly component of the CEFI_NWA12_COBALT_V1 experiment
 # Full Documentation is available here: https://noaa-gfdl.readthedocs.io/projects/fre-cli/en/latest/
-# 
-# 0.) Set up your environment by running "module use -a /ncrc/home2/fms/local/modulefiles" followed by "module load fre/2025.04"
 #
-# For modularity and compatibility with with cylc workflow engine, fre/2025.01 splits up the compile and post processcing process 
-# into several sub steps.
+# 0.) Set up your environment by running "module use -a /ncrc/home2/fms/local/modulefiles" followed by "module load fre/2026.02"
 #
 # COMPILE GUIDE - BAREMETAL RUN
-# 
+#
 # 1.) Create script that will be used to checkout model components and OPTIONALLY run it with the --execute flag. You can manually run the
 # checkout script after this step as well
 # fre make checkout-script -y CEFI_NWA12_cobalt.yaml -p ncrc5.intel23 -t prod --execute
-# 
+#
 # 2.) Create Makefile
 # fre make makefile -y CEFI_NWA12_cobalt.yaml -p ncrc5.intel23 -t prod
 #
-# 3.) Create script that will compile the model, and OPTIONALLY run it with the --execute flag. You can manually run the 
+# 3.) Create script that will compile the model, and OPTIONALLY run it with the --execute flag. You can manually run the
 # compile script after this step as well
 # fre make compile-script -y CEFI_NWA12_cobalt.yaml -p ncrc5.intel23 -t prod --execute
 #
 # COMPILE GUIDE - CONTAINERS
 #
-# 1.) Create checkout script with the "no parallel checkouts option" - this is required for container builds
-# fre make checkout-script -y CEFI_NWA12_cobalt.yaml -p hpcme.2023 -t prod -npc
-# 
+# 1.) Create checkout script. Parallel checkouts are disabled by default for container platforms
+# fre make checkout-script -y CEFI_NWA12_cobalt.yaml -p hpcme.intel25 -t prod
+#
 # 2.) Create Makefile AND a Docker file. You can then build the container by manually running the createContainer.sh
 # script, or by OPTIONALLY including the --execute file when creating the container
-# fre make makefile -y CEFI_NWA12_cobalt.yaml -p hpcme.2023 -t prod
-# fre make dockerfile -y CEFI_NWA12_cobalt.yaml -p hpcme.2023 -t prod --execute
+# fre make makefile -y CEFI_NWA12_cobalt.yaml -p hpcme.intel25 -t prod
+# fre make dockerfile -y CEFI_NWA12_cobalt.yaml -p hpcme.intel25 -t prod --execute
 #
 # POSTPROCESSING GUIDE
 #
-# 0.) Load module on GFDL Analysis: module load fre/2025.04
-# 
+# 0.) Load module on GFDL Analysis: module load fre/2026.02
+#
 # 1.) Checkout the git repo containing postprocessing scripts and related files with the folowing command:
 # fre pp checkout -e CEFI_NWA12_COBALT_V1 -p gfdl.ncrc5-intel23 -t prod
 #
-# 2.) Combine your main yaml and experiment yamls into a single yaml, then set up the cylc-src dir with the configure-yaml command:
-# fre yamltools combine-yamls -e CEFI_NWA12_COBALT_V1 -p gfdl.ncrc5-intel23 -t prod -y CEFI_NWA12_cobalt.yaml
-# fre pp configure-yaml -e CEFI_NWA12_COBALT_V1 -p gfdl.ncrc5-intel23 -t prod -y CEFI_NWA12_cobalt.yaml --use pp
+# 2.) (OPTIONAL) Combine your model yaml and experiment yamls into a single resolved yaml to inspect the result.
+# configure-yaml performs the same combination itself:
+# fre yamltools combine -y CEFI_NWA12_cobalt.yaml,yaml_include/settings.yaml,yaml_include/MOM6_postprocess.yaml,yaml_include/Cobalt_postprocess.yaml -e CEFI_NWA12_COBALT_V1 -p gfdl.ncrc5-intel23 -t prod
 #
-#     2a.) fre/2025.01 does not automatically create the pp dir for you, so you will have to mkdir this first to pass the validator:
-#     mkdir /archive/$USER/fre/cefi/NWA/2024_06/CEFI_NWA12_COBALT_V1/gfdl.ncrc5-intel23-prod/pp
+# 3.) Resolve the yamls into the cylc-src workflow with the configure-yaml command:
+# fre pp configure-yaml -y CEFI_NWA12_cobalt.yaml -e CEFI_NWA12_COBALT_V1 -p gfdl.ncrc5-intel23 -t prod
 #
-#     2b.) (OPTIONAL, BUT RECOMMENDED): Create a list of available tar files within your history tar archives to allow fre to catch a wider variety of errors
-#     tar -tf /archive/$USER/fre/cefi/NWA/2024_06/CEFI_NWA12_COBALT_V1/gfdl.ncrc5-intel23-prod/history/19930101.nc.tar | grep -v tile[2-6] | sort > /home/$USER/cylc-src/CEFI_NWA12_COBALT_V1__gfdl.ncrc5-intel23__prod/history-manifest
+#     3a.) fre/2026.02 does not automatically create the pp dir for you, so create it first:
+#     mkdir -p /archive/$USER/fre/cefi/NWA/2025_10/CEFI_NWA12_COBALT_V1/gfdl.ncrc5-intel23-prod/pp
 #
-# 3.) Validate that all configuration files are correct
-# fre pp validate -e CEFI_NWA12_COBALT_V1 -p gfdl.ncrc5-intel23 -t prod
+#     3b.) (OPTIONAL, BUT RECOMMENDED): Create a list of available tar files within your history tar archives to allow fre to catch a wider variety of errors
+#     tar -tf /archive/$USER/fre/cefi/NWA/2025_10/CEFI_NWA12_COBALT_V1/gfdl.ncrc5-intel23-prod/history/19930101.nc.tar | grep -v tile[2-6] | sort > /home/$USER/cylc-src/CEFI_NWA12_COBALT_V1__gfdl.ncrc5-intel23__prod/history-manifest
 #
 # 4.) Create the cylc-run directory containing the final version of configuration files, scripts, and output directories
 # fre pp install -e CEFI_NWA12_COBALT_V1 -p gfdl.ncrc5-intel23 -t prod
@@ -60,53 +57,51 @@
 # 6.) To monitor the status of each post processing step, run the following command:
 # fre pp status -e CEFI_NWA12_COBALT_V1 -p gfdl.ncrc5-intel23 -t prod
 
+fre_cli_version: "2026.02"
 
-fre_properties: 
-    - &FRE_STEM       "fre/cefi/NWA/2025_10/"
+# reusable variables (referenced from other yamls with Jinja2 syntax, e.g. "{{ fre_properties.FRE_STEM }}")
+fre_properties:
+    FRE_STEM:           "fre/cefi/NWA/2025_10"
 
-    - &PP_START_YEAR  "1993"
-    - &PP_END_YEAR    "2024"
-    - &PP_CHUNK_A     "P5Y"
-    - &PP_CHUNK_B     "P20Y"
-    - &PP_CHUNK_SHORT "P1Y"
+    PP_START_YEAR:      "1993"
+    PP_END_YEAR:        "2024"
+    PP_CHUNK_A:         "P5Y"
+    PP_CHUNK_B:         "P20Y"
+    PP_CHUNK_SHORT:     "P1Y"
 
-    - &GRID_SPEC      "/archive/acr/mom6_input/nwa12/nwa12_grid_75z.tar"
+    GRID_SPEC:          "/archive/acr/mom6_input/nwa12/nwa12_grid_75z.tar"
 
     # Compile properties
-    - &FMSincludes    "-IFMS/fms2_io/include -IFMS/include -IFMS/mpp/include"
-    - &F2003_FLAGS    " -DINTERNAL_FILE_NML -g "
-    - &momIncludes    "-Imom6/src/MOM6/pkg/CVMix-src/include"
-    - &sisincludes    "-Imom6/src/MOM6/src/framework"
-    - &MOM6_GIT_FIX   "main"
-    - &FMS_GIT_TAG    "2025.03"
-    - &CPL_GIT_TAG    "2025.03"
-    - &ICEPARAM_GIT_TAG    "2024.02"
-    - &INTEL          "intel-classic"
-
+    FMSincludes:        "-IFMS/fms2_io/include -IFMS/include -IFMS/mpp/include"
+    F2003_FLAGS:        " -DINTERNAL_FILE_NML -g "
+    momIncludes:        "-Imom6/src/MOM6/pkg/CVMix-src/include"
+    sisincludes:        "-Imom6/src/MOM6/src/framework"
+    MOM6_GIT_FIX:       "main"
+    FMS_GIT_TAG:        "2025.03"
+    CPL_GIT_TAG:        "2025.03"
+    ICEPARAM_GIT_TAG:   "2024.02"
+    INTEL:              "intel-classic"
+    VOLUME:             "/gpfs/f5"
 
 #################################################################################################
 # COMPILE                                                                                       #
 #################################################################################################
 
-## The location for yamls
 build:
   platformYaml: platforms.yaml
   compileYaml: compile.yaml
-## User defined properties for building
-#release: "2024.01"
 
 #################################################################################################
 # POST-PROCESSING                                                                               #
 #################################################################################################
 
-experiments: 
-    - name: "MOM6_SIS2_GENERIC_4P_compile_symm"
-      pp:
-          - "yaml_include/settings.yaml"
-          - "yaml_include/MOM6_postprocess.yaml"
-    - name: "CEFI_NWA12_COBALT_V1"
-      pp:
-          - "yaml_include/settings.yaml"
-          - "yaml_include/MOM6_postprocess.yaml"
-          - "yaml_include/Cobalt_postprocess.yaml"
-
+experiments:
+  MOM6_SIS2_GENERIC_4P_compile_symm:
+    settings: "yaml_include/settings.yaml"
+    postprocess:
+      - "yaml_include/MOM6_postprocess.yaml"
+  CEFI_NWA12_COBALT_V1:
+    settings: "yaml_include/settings.yaml"
+    postprocess:
+      - "yaml_include/MOM6_postprocess.yaml"
+      - "yaml_include/Cobalt_postprocess.yaml"
