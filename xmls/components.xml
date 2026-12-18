@@ -1,11 +1,6 @@
-
 <!-- This XML is intended to be inserted into FRE xmls as an ENTITY. -->
 
-<property name="PROG_MAIN" value="coupler/coupler_main.o"/>
-<property name="LIBS_ROOT" value="$(COMPILE_EXP)"/>
-
 <freInclude name="CEFI_COMPONENTS">
-  <!-- FRE needs the following properties -->
   <description>
     components.xml provides FRE components for the standard CEFI model components.
     Because of an issue with FRE and xml parsing, this XML has to be included as an
