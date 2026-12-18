@@ -35,8 +35,6 @@ frecheck -v -r restart -p ncrc6.intel25 -t repro  -x CEFI_NEP_cobalt.xml CEFI_NE
 
 -->
 
-
-
 <experimentSuite rtsVersion="4" xmlns:xi="http://www.w3.org/2003/XInclude">
   <!-- customize as needed -->
   <property name="FRE_STEM" value="fre/cefi/NEP/2026_07"/>
@@ -85,12 +83,15 @@ frecheck -v -r restart -p ncrc6.intel25 -t repro  -x CEFI_NEP_cobalt.xml CEFI_NE
   <!-- This needs to be set early so the appropriate files for the year can be copied. -->
   <property name="append_to_setup_csh" value="set fyear=`echo $baseDate | cut -c1-4`"/>
 
+  <!-- Name of the compile experiment: -->
+  <property name="COMPILE_EXP" value="FMS2_MOM6_SIS2_COBALT_compile_symm"/>
+
   <!-- Using a custom version of platforms: https://gitlab.gfdl.noaa.gov/andrew.c.ross/xml_include -->
   <setup>
     <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='ncrc5.intel25'])"/>
     <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='gfdl.ncrc5-intel25'])"/>
     <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='ncrc6.intel25'])"/>
-    <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='gfdl.ncrc6-intel25'])"/> 
+    <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='gfdl.ncrc6-intel25'])"/>
     <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='ncrc7.intel25'])"/>
     <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='gfdl.ncrc7-intel25'])"/>
     <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='ncrc7.intel26'])"/>
@@ -100,8 +101,7 @@ frecheck -v -r restart -p ncrc6.intel25 -t repro  -x CEFI_NEP_cobalt.xml CEFI_NE
 
   <!-- git tag for CEFI-regional-MOM6 source code -->
   <property name="CEFI_GIT_TAG" value="main"/>
-  <!-- Name of the compile experiment: -->
-  <property name="COMPILE_EXP" value="FMS2_MOM6_SIS2_COBALT_compile_symm"/>
+
   <!-- Insert the freInclude for each component from ../components.xml, as defined by the entity at the top -->
   &include_components;
 
@@ -114,6 +114,7 @@ frecheck -v -r restart -p ncrc6.intel25 -t repro  -x CEFI_NEP_cobalt.xml CEFI_NE
       copy the FMS comopnent from ../components.xml,
       and customize the component root or csh.
     </description>
+    <xi:include href="../components.xml" xpointer="xpointer(/freInclude/description)"/>
     <xi:include xpointer="xpointer(//freInclude[@name='FMS']/component)"/>
     <xi:include xpointer="xpointer(//freInclude[@name='MOM6_BGC']/component)"/>
     <xi:include xpointer="xpointer(//freInclude[@name='ICEPACK']/component)"/>
@@ -947,6 +948,12 @@ endif
   </freInclude>
   <freInclude name="MOM6_postprocess">
     <postProcess>
+      <refineDiag script="$(NB_ROOT_STEM)/$(COMPILE_EXP)/refineDiag/refine_ocean.csh"/>
+      <component type="ocean_month_refined" start="$(PP_START_YEAR)" source="ocean_month_refined">
+        <timeSeries freq="monthly" chunkLength="$(CHUNK_LENGTH_A)" source="ocean_month_refined"/>
+        <timeSeries freq="monthly" chunkLength="$(CHUNK_LENGTH_B)" source="ocean_month_refined"/>
+        <timeAverage source="monthly" interval="$(CHUNK_LENGTH_B)"/>
+      </component>
       <!--PostProcessing component models-->
       <component type="ocean_daily"   start="$(PP_START_YEAR)" source="ocean_daily">
         <timeSeries freq="daily" chunkLength="$(CHUNK_LENGTH_A)" source="ocean_daily"/>
@@ -991,4 +998,3 @@ endif
   </freInclude>
 
 </experimentSuite>
-

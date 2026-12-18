@@ -89,6 +89,9 @@ frecheck -r layout -p ncrc6.intel25 -x CEFI_NWA12_cobalt_fms2_yaml.xml CEFI_NWA1
   <!-- This automatically determines the start year of the model run, used to include the first forcing files. Do not change. -->
   <property name="append_to_setup_csh" value="set fyear=`echo $baseDate | cut -c1-4`"/>
 
+  <!-- Name of the compile experiment: -->
+  <property name="COMPILE_EXP" value="FMS2_yaml_MOM6_SIS2_COBALT_compile_symm"/>
+
   <setup>
     <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='ncrc5.intel25'])"/>
     <xi:include href="../xml_include/xml_building_blocks/platforms.xml" xpointer="xpointer(//freInclude/platform[@name='gfdl.ncrc5-intel25'])"/>
@@ -104,8 +107,7 @@ frecheck -r layout -p ncrc6.intel25 -x CEFI_NWA12_cobalt_fms2_yaml.xml CEFI_NWA1
 
   <!-- git tag for CEFI-regional-MOM6 source code -->
   <property name="CEFI_GIT_TAG" value="main"/>
-  <!-- Name of the compile experiment: -->
-  <property name="COMPILE_EXP" value="FMS2_yaml_MOM6_SIS2_COBALT_compile_symm"/>
+
   <!-- Insert the freInclude for each component from ../components.xml, as defined by the entity at the top -->
   &include_components;
 
@@ -120,6 +122,7 @@ frecheck -r layout -p ncrc6.intel25 -x CEFI_NWA12_cobalt_fms2_yaml.xml CEFI_NWA1
       This experiment uses a different cppDefs for the FMS component and
       illustrates how to change this component.
     </description>
+    <xi:include href="../components.xml" xpointer="xpointer(/freInclude/description)"/>
     <component name="fms" paths="FMS">
       <!-- The FMS component clones the CEFI-regional-MOM6 repository, which includes
       submodules for every component. All of the following components will
@@ -136,6 +139,19 @@ frecheck -r layout -p ncrc6.intel25 -x CEFI_NWA12_cobalt_fms2_yaml.xml CEFI_NWA1
                 ln -s $subpath .
             endif
             end
+            # copy refineDiag scripts to GFDL
+            set platform_domain = `perl -T -e "use Net::Domain(hostdomain) ; print hostdomain"`
+            if ("${platform_domain}" =~ *ncrc.gov) then
+                pushd .CEFI-regional-MOM6
+                echo "Copying refineDiag scripts to gfdl:$(NB_ROOT)/refineDiag"
+                gcp --batch -cd -r pyproject.toml uv.lock refineDiag/* gfdl:$(NB_ROOT)/refineDiag/
+                popd
+            else if ("${platform_domain}" =~ *"fairmont.rdhpcs.noaa.gov"* ) then
+                pushd .CEFI-regional-MOM6
+                echo "Copying refineDiag scripts to gfdl:$(NB_ROOT)/refineDiag"
+                gcp -cd -r pyproject.toml uv.lock refineDiag/* gfdl:$(NB_ROOT)/refineDiag/
+                popd
+            endif
         ]]></csh>
       </source>
       <compile>
@@ -1020,6 +1036,12 @@ diag-table-to-yaml -f $work/diag_table -o $work/diag_table.yaml
   </freInclude>
   <freInclude name="MOM6_postprocess">
     <postProcess>
+      <refineDiag script="$(NB_ROOT_STEM)/$(COMPILE_EXP)/refineDiag/refine_ocean.csh"/>
+      <component type="ocean_month_refined" start="$(PP_START_YEAR)" source="ocean_month_refined">
+        <timeSeries freq="monthly" chunkLength="$(CHUNK_LENGTH_A)" source="ocean_month_refined"/>
+        <timeSeries freq="monthly" chunkLength="$(CHUNK_LENGTH_B)" source="ocean_month_refined"/>
+        <timeAverage source="monthly" interval="$(CHUNK_LENGTH_B)"/>
+      </component>
       <!--PostProcessing component models-->
       <component type="ocean_daily"   start="$(PP_START_YEAR)" source="ocean_daily">
         <timeSeries freq="daily" chunkLength="$(CHUNK_LENGTH_A)" source="ocean_daily"/>

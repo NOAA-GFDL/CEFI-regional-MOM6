@@ -40,7 +40,7 @@ frecheck -r layout -p ncrc6.intel25 -x CEFI_NWA12_physics.xml CEFI_NWA12_physics
 
 <experimentSuite rtsVersion="4" xmlns:xi="http://www.w3.org/2003/XInclude">
   <!-- This will be included in the paths to the compiled model binary and /archive. Customize as desired.-->
-  <property name="FRE_STEM" value="fre/cefi/NWA/2026_12"/>
+  <property name="FRE_STEM" value="fre/cefi/NWA/2026_07"/>
 
   <!-- Please make sure to change your group, such as b, f, g, m, o... -->
   <property name="NCRC_GROUP" value="ira-cefi"/>
@@ -107,6 +107,7 @@ frecheck -r layout -p ncrc6.intel25 -x CEFI_NWA12_physics.xml CEFI_NWA12_physics
 
   <!-- git tag for CEFI-regional-MOM6 source code -->
   <property name="CEFI_GIT_TAG" value="main"/>
+
   <!-- Insert the freInclude for each component from ../components.xml, as defined by the entity at the top -->
   &include_components;
 
@@ -603,7 +604,9 @@ endif
     <postProcess>
       <refineDiag script="$(NB_ROOT_STEM)/$(COMPILE_EXP)/refineDiag/refine_ocean.csh"/>
       <component type="ocean_month_refined" start="$(PP_START_YEAR)" source="ocean_month_refined">
-        <timeSeries freq="monthly" chunkLength="1yr" source="ocean_month_refined"/>
+        <timeSeries freq="monthly" chunkLength="$(CHUNK_LENGTH_A)" source="ocean_month_refined"/>
+        <timeSeries freq="monthly" chunkLength="$(CHUNK_LENGTH_B)" source="ocean_month_refined"/>
+        <timeAverage source="monthly" interval="$(CHUNK_LENGTH_B)"/>
       </component>
       <!--PostProcessing component models-->
       <component type="ocean_daily"   start="$(PP_START_YEAR)" source="ocean_daily">
