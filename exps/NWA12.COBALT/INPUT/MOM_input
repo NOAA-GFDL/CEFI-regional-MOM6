@@ -2431,3 +2431,7 @@ COMPLETE_DOCUMENTATION = True   !   [Boolean] default = True
 MINIMAL_DOCUMENTATION = True    !   [Boolean] default = True
                                 ! If true, non-default run-time parameters are documented in
                                 ! MOM_parameter_doc.short .
+OBC_HOR_INDEXING_BUG = True
+OBC_PROJECTION_BUG = True
+MIXING_COEFS_OBC_BUG = True
+RESCALE_STRONG_DRAG = False
