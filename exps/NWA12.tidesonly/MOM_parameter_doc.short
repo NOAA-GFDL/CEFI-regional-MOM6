@@ -27,6 +27,8 @@ CHECK_BAD_SURFACE_VALS = True   !   [Boolean] default = False
 BAD_VAL_SSH_MAX = 50.0          !   [m] default = 20.0
                                 ! The value of SSH above which a bad value message is triggered, if
                                 ! CHECK_BAD_SURFACE_VALS is true.
+DEFAULT_ANSWER_DATE = 20261231  ! default = 99991231
+                                ! This sets the default value for the various _ANSWER_DATE parameters.
 SAVE_INITIAL_CONDS = True       !   [Boolean] default = False
                                 ! If true, write the initial conditions to a file given by IC_OUTPUT_FILE.
 
@@ -154,6 +156,9 @@ GINT = 0.0164                   !   [m s-2]
 ! === module MOM_state_initialization ===
 INPUTDIR = "INPUT"              ! default = "."
                                 ! The directory in which input files are found.
+OBC_TS_RESERVOIR_INIT_BUG = False !   [Boolean] default = True
+                                ! If true, set the OBC temperature and salinity reservoirs at the startup of a
+                                ! new run from initial values that are set before remapping.
 
 ! === module MOM_diag_mediator ===
 
@@ -249,7 +254,7 @@ TIDE_REF_DATE = 1993, 1, 1      ! default = 0, 0, 0
 ! === module MOM_PressureForce ===
 
 ! === module MOM_PressureForce_FV ===
-TIDES_ANSWER_DATE = 20230630    ! default = 99991231
+TIDES_ANSWER_DATE = 20230630    ! default = 20261231
                                 ! The vintage of self-attraction and loading (SAL) and tidal forcing
                                 ! calculations.  Setting dates before 20230701 recovers old answers (Boussinesq
                                 ! and non-Boussinesq modes) when SAL is part of the tidal forcing calculation.

@@ -137,9 +137,9 @@ BAD_VAL_SST_MIN = -2.1          !   [deg C] default = -2.1
 BAD_VAL_COLUMN_THICKNESS = 0.0  !   [m] default = 0.0
                                 ! The value of column thickness below which a bad value message is triggered, if
                                 ! CHECK_BAD_SURFACE_VALS is true.
-DEFAULT_ANSWER_DATE = 99991231  ! default = 99991231
+DEFAULT_ANSWER_DATE = 20261231  ! default = 99991231
                                 ! This sets the default value for the various _ANSWER_DATE parameters.
-SURFACE_ANSWER_DATE = 99991231  ! default = 99991231
+SURFACE_ANSWER_DATE = 20261231  ! default = 20261231
                                 ! The vintage of the expressions for the surface properties.  Values below
                                 ! 20190101 recover the answers from the end of 2018, while higher values use
                                 ! updated and more robust forms of the same expressions.
@@ -362,7 +362,7 @@ OBC_REMAPPING_SCHEME = "PLM"    ! default = "PLM"
                                 ! PQM_IH6IH5  (5th-order accurate)
 BRUSHCUTTER_MODE = True         !   [Boolean] default = False
                                 ! If true, read external OBC data on the supergrid.
-REMAPPING_ANSWER_DATE = 99991231 ! default = 99991231
+REMAPPING_ANSWER_DATE = 20261231 ! default = 20261231
                                 ! The vintage of the expressions and order of arithmetic to use for remapping.
                                 ! Values below 20190101 result in the use of older, less accurate expressions
                                 ! that were in use at the end of 2018.  Higher values result in the use of more
@@ -660,7 +660,7 @@ ODA_INCUPD = False              !   [Boolean] default = False
 SPONGE = False                  !   [Boolean] default = False
                                 ! If true, sponges may be applied anywhere in the domain. The exact location and
                                 ! properties of those sponges are specified via SPONGE_CONFIG.
-OBC_TS_RESERVOIR_INIT_BUG = True !   [Boolean] default = True
+OBC_TS_RESERVOIR_INIT_BUG = False !   [Boolean] default = True
                                 ! If true, set the OBC temperature and salinity reservoirs at the startup of a
                                 ! new run from initial values that are set before remapping.
 OBC_RESERVOIR_INIT_BUG = True   !   [Boolean] default = True
@@ -1253,7 +1253,7 @@ RHO_PGF_REF = 1035.0            !   [kg m-3] default = 1035.0
                                 ! The reference density that is subtracted off when calculating pressure
                                 ! gradient forces.  Its inverse is subtracted off of specific volumes when in
                                 ! non-Boussinesq mode.  The default is RHO_0.
-TIDES_ANSWER_DATE = 20230630    ! default = 99991231
+TIDES_ANSWER_DATE = 20230630    ! default = 20261231
                                 ! The vintage of self-attraction and loading (SAL) and tidal forcing
                                 ! calculations.  Setting dates before 20230701 recovers old answers (Boussinesq
                                 ! and non-Boussinesq modes) when SAL is part of the tidal forcing calculation.
